@@ -1,0 +1,4 @@
+/* Placeholder global styles. Tailwind directives enable styling in later phases. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
