@@ -10,10 +10,13 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     session({ session, token }) {
-      if (session.user) {
-        session.user.id = token.sub!;
-      }
-      return session;
+      return {
+        ...session,
+        user: {
+          ...session.user,
+          id: token.sub ?? token.email ?? 'anonymous',
+        },
+      };
     },
   },
   secret: process.env.NEXTAUTH_SECRET,
