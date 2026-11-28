@@ -9,14 +9,17 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
+    jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+      }
+      return token;
+    },
     session({ session, token }) {
-      return {
-        ...session,
-        user: {
-          ...session.user,
-          id: token.sub ?? token.email ?? 'anonymous',
-        },
-      };
+      if (session.user) {
+        session.user.id = token.id as string ?? token.email ?? 'anonymous';
+      }
+      return session;
     },
   },
   secret: process.env.NEXTAUTH_SECRET,
