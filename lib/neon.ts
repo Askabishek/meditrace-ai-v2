@@ -1,2 +1,13 @@
-// PostgreSQL client placeholder: will connect to Neon and expose DB utilities.
-export {};
+import { Pool } from 'pg';
+
+const pool = new Pool({
+  connectionString: process.env.NEON_DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+});
+
+export const query = async (text: string, params?: any[]) => {
+  const result = await pool.query(text, params);
+  return result;
+};
+
+export default pool;
